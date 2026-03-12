@@ -1,54 +1,62 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;900&family=Inter:wght@300;400;500;600&display=swap');
-
 @layer base {
   :root {
-    --background: 0 0% 8%;
-    --foreground: 0 0% 92%;
+    --background: 220 30% 7%;
+    --foreground: 210 20% 98%;
 
-    --card: 0 0% 12%;
-    --card-foreground: 0 0% 92%;
+    --card: 220 30% 10%;
+    --card-foreground: 210 20% 98%;
 
-    --popover: 0 0% 12%;
-    --popover-foreground: 0 0% 92%;
+    --popover: 220 30% 10%;
+    --popover-foreground: 210 20% 98%;
 
-    --primary: 0 72% 51%;
-    --primary-foreground: 0 0% 100%;
+    /* הצבעים של ה-Screenshot: אדום בוהק */
+    --primary: 350 100% 60%;
+    --primary-foreground: 210 20% 98%;
 
-    --secondary: 0 0% 18%;
-    --secondary-foreground: 0 0% 85%;
+    /* צבעי רקע של הכפתורים והכותרות */
+    --secondary: 220 30% 15%;
+    --secondary-foreground: 210 20% 98%;
 
-    --muted: 0 0% 16%;
-    --muted-foreground: 0 0% 55%;
+    /* צבעי האזהרה (ה"לא מקוון") */
+    --destructive: 0 100% 50%;
+    --destructive-foreground: 210 20% 98%;
 
-    --accent: 0 72% 51%;
-    --accent-foreground: 0 0% 100%;
+    /* צבעי הקווים המדגישים */
+    --border: 220 30% 18%;
+    --input: 220 30% 18%;
+    --ring: 350 100% 60%;
 
-    --destructive: 0 84% 60%;
-    --destructive-foreground: 0 0% 100%;
+    --radius: 0.75rem; /* כפתורים עגולים כמו ב-Screenshot */
+  }
 
-    --border: 0 0% 22%;
-    --input: 0 0% 22%;
-    --ring: 0 72% 51%;
+  .dark {
+    --background: 220 30% 7%;
+    --foreground: 210 20% 98%;
 
-    --radius: 0.75rem;
+    --card: 220 30% 10%;
+    --card-foreground: 210 20% 98%;
 
-    --sidebar-background: 0 0% 10%;
-    --sidebar-foreground: 0 0% 92%;
-    --sidebar-primary: 0 72% 51%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 0 0% 16%;
-    --sidebar-accent-foreground: 0 0% 92%;
-    --sidebar-border: 0 0% 22%;
-    --sidebar-ring: 0 72% 51%;
+    --popover: 220 30% 10%;
+    --popover-foreground: 210 20% 98%;
 
-    --success: 142 71% 45%;
-    --success-foreground: 0 0% 100%;
-    --warning: 38 92% 50%;
-    --warning-foreground: 0 0% 100%;
+    --primary: 350 100% 60%;
+    --primary-foreground: 210 20% 98%;
+
+    --secondary: 220 30% 15%;
+    --secondary-foreground: 210 20% 98%;
+
+    --destructive: 0 100% 50%;
+    --destructive-foreground: 210 20% 98%;
+
+    --border: 220 30% 18%;
+    --input: 220 30% 18%;
+    --ring: 350 100% 60%;
   }
 }
 
@@ -56,25 +64,17 @@
   * {
     @apply border-border;
   }
-
   body {
-    @apply bg-background text-foreground font-sans antialiased;
-    font-family: 'Inter', sans-serif;
-  }
-
-  h1, h2, h3, h4, h5, h6 {
-    font-family: 'Orbitron', sans-serif;
+    @apply bg-background text-foreground font-sans;
   }
 }
 
+/* אפקט ה"הדגש" הבוהק (Glow) מה-Screenshot */
 @layer utilities {
-  .glow-red {
-    box-shadow: 0 0 15px hsl(0 72% 51% / 0.3), 0 0 30px hsl(0 72% 51% / 0.1);
-  }
-  .glow-red-strong {
-    box-shadow: 0 0 20px hsl(0 72% 51% / 0.5), 0 0 40px hsl(0 72% 51% / 0.2);
-  }
   .text-glow {
-    text-shadow: 0 0 10px hsl(0 72% 51% / 0.5);
+    text-shadow: 0 0 10px hsl(var(--primary)), 0 0 20px hsl(var(--primary));
+  }
+  .border-glow {
+    box-shadow: 0 0 15px hsl(var(--primary) / 0.5);
   }
 }
